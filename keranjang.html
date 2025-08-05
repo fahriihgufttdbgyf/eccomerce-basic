@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keranjang - Shoe Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-purple-900 text-white font-sans">
+
+  <!-- Header -->
+  <header class="bg-purple-700 p-4 flex justify-between items-center">
+    <nav class="space-x-4">
+      <a href="#" class="hover:underline">Home</a>
+      <a href="#" class="hover:underline">Page</a>
+    </nav>
+    <h1 class="text-2xl font-bold">Shoe Store</h1>
+    <div class="flex items-center space-x-2">
+      <span>Fahri</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+           viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              stroke-width="2"
+              d="M5.121 17.804A9.969 9.969 0 0112 15c2.5 0 4.77.915 6.879 2.404M15 10a3 3 0 11-6 0 3 3 0 016 0z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex justify-center p-8">
+    <!-- Keranjang -->
+    <div class="bg-purple-800 p-6 rounded-lg w-2/3">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-white">
+            <th class="pb-2">Produk</th>
+            <th class="pb-2">Harga</th>
+            <th class="pb-2">Kuantitas</th>
+            <th class="pb-2">Total</th>
+            <th class="pb-2">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody">
+          <!-- Produk 1 -->
+          <tr class="border-b border-white" id="product1">
+            <td class="py-6">
+              <div class="flex items-center gap-4 bg-white text-black p-4 rounded">
+                <img src="/image/images__3_-removebg-preview 1.png" alt="Sepatu Adidas Campus" class="w-28 h-28 object-contain"/>
+                <span class="font-semibold">Sepatu adidas<br>campus</span>
+              </div>
+            </td>
+            <td class="text-red-500">1.500.000</td>
+            <td>
+              <div class="flex items-center bg-white text-black rounded-full px-4 py-1 mt-2">
+                <button class="px-2">-</button>
+                <span class="px-2">1</span>
+                <button class="px-2">+</button>
+              </div>
+            </td>
+            <td class="text-red-500">Rp.1.505.000</td>
+            <td>
+              <button onclick="hapusProduk('product1')" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Hapus</button>
+            </td>
+          </tr>
+
+          <!-- Produk 2 -->
+          <tr id="product2">
+            <td class="py-6">
+              <div class="flex items-center gap-4 bg-white text-black p-4 rounded">
+                <img src="/image/images__2_-removebg-preview 1.png" alt="Sepatu Adidas Samba" class="w-28 h-28 object-contain"/>
+                <span class="font-semibold">Sepatu Adidas<br>samba</span>
+              </div>
+            </td>
+            <td class="text-red-500">Rp.1.600.000</td>
+            <td>
+              <div class="flex items-center bg-white text-black rounded-full px-4 py-1 mt-2">
+                <button class="px-2">-</button>
+                <span class="px-2">1</span>
+                <button class="px-2">+</button>
+              </div>
+            </td>
+            <td class="text-red-500">Rp.1.605.000</td>
+            <td>
+              <button onclick="hapusProduk('product2')" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Hapus</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="bg-gradient-to-b from-purple-700 to-purple-900 p-6 rounded-lg ml-8 w-1/4">
+
+      <button class="bg-gray-200 text-black px-4 py-2 mt-4 w-full rounded hover:bg-gray-300">Beli sekarang</button>
+    </div>
+  </main>
+
+  <!-- Script -->
+  <script>
+    function hapusProduk(id) {
+      const elemen = document.getElementById(id);
+      if (elemen) {
+        elemen.remove();
+      }
+    }
+  </script>
+
+</body>
+</html>
+
